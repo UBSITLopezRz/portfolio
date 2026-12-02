@@ -1,0 +1,23 @@
+﻿@model List<Course>
+@{
+    ViewData["Title"] = "Courses";
+}
+
+<h1 class="mb-3">Courses</h1>
+
+<div class="row row-cols-1 row-cols-md-3 g-3">
+    @foreach (var course in Model)
+    {
+        <div class="col">
+            <div class="card h-100 course-card">
+                <div class="card-body">
+                    <span class="badge text-bg-primary">@course.Code</span>
+                    <h5 class="card-title mt-2">@course.Title</h5>
+                    <p class="card-text text-muted">@(course.Description ?? "")</p>
+                    <a asp-action="Details" asp-route-id="@course.CourseId" class="stretched-link">See the projects</a>
+                </div>
+                <div class="card-footer text-muted small">@course.Units unit(s)</div>
+            </div>
+        </div>
+    }
+</div>

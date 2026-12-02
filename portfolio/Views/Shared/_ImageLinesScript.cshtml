@@ -1,0 +1,21 @@
+﻿@* Checks the image textarea in the browser, line by line, with the same rule the server uses. *@
+<script>
+    var box = document.getElementById('ImageUrls');
+    var message = document.getElementById('imageLinesMessage');
+    var rule = new RegExp(box.getAttribute('data-pattern'));
+
+    box.form.addEventListener('submit', function(event) {
+        var lines = box.value.split('\n');
+        var wrong = [];
+        for (var i = 0; i < lines.length; i++) {
+            var line = lines[i].trim();
+            if (line.length > 0 && !rule.test(line)) {
+                wrong.push(i + 1);
+            }
+        }
+        if (wrong.length > 0) {
+            message.textContent = 'Not a valid image URL on line ' + wrong.join(', ') + '.';
+            event.preventDefault();
+        }
+    });
+</script>

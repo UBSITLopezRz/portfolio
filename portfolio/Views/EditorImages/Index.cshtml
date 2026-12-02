@@ -1,0 +1,33 @@
+﻿@model Project
+@{
+    ViewData["Title"] = "Editor - Images";
+}
+
+<a asp-controller="EditorProjects" asp-action="Index">&larr; Projects</a>
+<div class="d-flex justify-content-between align-items-center my-3">
+    <h1 class="mb-0">Images of "@Model.Title"</h1>
+    <a asp-action="Create" asp-route-projectId="@Model.ProjectId" class="btn btn-primary">Add an image</a>
+</div>
+
+<table class="table table-striped align-middle">
+    <thead class="table-dark">
+        <tr>
+            <th style="width:9rem">Picture</th>
+            <th>URL</th>
+            <th style="width:10rem"></th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var image in Model.Images)
+        {
+            <tr>
+                <td><img src="@image.ImageUrl" alt="" style="width:8rem" /></td>
+                <td class="text-break">@image.ImageUrl</td>
+                <td class="text-end">
+                    <a asp-action="Edit" asp-route-id="@image.ImageId" class="btn btn-sm btn-outline-secondary">Edit</a>
+                    <a asp-action="Delete" asp-route-id="@image.ImageId" class="btn btn-sm btn-outline-danger">Delete</a>
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>

@@ -1,0 +1,12 @@
+﻿@model ProjectForm
+@{
+    ViewData["Title"] = "Add a project";
+}
+
+<h1 class="mb-3">Add a project</h1>
+<partial name="_ProjectForm" model="Model" />
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+    <partial name="_ImageLinesScript" />
+}

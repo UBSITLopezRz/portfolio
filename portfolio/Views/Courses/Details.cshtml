@@ -1,0 +1,34 @@
+﻿@model Course
+@{
+    ViewData["Title"] = Model.Code;
+    var projects = (List<Project>)ViewBag.Projects;
+}
+
+<a asp-action="Index">&larr; All courses</a>
+<h1 class="mt-2"><span class="badge text-bg-primary">@Model.Code</span> @Model.Title</h1>
+<p class="text-muted">@(Model.Description ?? "")</p>
+
+<h2 class="h4 mt-4">Projects (@projects.Count)</h2>
+@if (projects.Count == 0)
+{
+    <p class="text-muted">No projects in this course yet.</p>
+}
+<div class="row row-cols-1 row-cols-md-3 g-3">
+    @foreach (var project in projects)
+    {
+        <div class="col">
+            <div class="card h-100 project-card">
+                @if (project.CoverUrl != null)
+                {
+                    <img src="@project.CoverUrl" class="card-img-top" alt="@project.Title" />
+                }
+                <div class="card-body">
+                    <h5 class="card-title">@project.Title</h5>
+                    <p class="card-text text-muted">@(project.Summary ?? "")</p>
+                    <a asp-controller="Projects" asp-action="Details" asp-route-id="@project.ProjectId" class="stretched-link">Open project</a>
+                </div>
+                <div class="card-footer text-muted small">Difficulty @project.Difficulty / 5</div>
+            </div>
+        </div>
+    }
+</div>

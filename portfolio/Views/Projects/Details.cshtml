@@ -1,0 +1,34 @@
+﻿@model Project
+@{
+    ViewData["Title"] = Model.Title;
+
+    // Turn a YouTube link into the address of an embeddable player.
+    var videoId = System.Text.RegularExpressions.Regex.Match(Model.VideoUrl ?? "", @"(?:v=|youtu\.be/|shorts/)([A-Za-z0-9_-]{11})").Groups[1].Value;
+}
+
+<a asp-controller="Courses" asp-action="Details" asp-route-id="@Model.CourseId">&larr; @Model.CourseCode · @Model.CourseTitle</a>
+<h1 class="mt-2">@Model.Title</h1>
+<p class="text-muted">
+    Completed @Model.CompletedOn.ToString("MMMM d, yyyy") · Difficulty @Model.Difficulty / 5
+</p>
+<p>@(Model.Summary ?? "")</p>
+
+@if (videoId != "")
+{
+    <h2 class="h4 mt-4">Video</h2>
+    <iframe width="560" height="315" src="https://www.youtube.com/embed/@videoId" title="Project demo" allowfullscreen></iframe>
+}
+
+<h2 class="h4 mt-4">Images (@Model.Images.Count)</h2>
+@if (Model.Images.Count == 0)
+{
+    <p class="text-muted">This project has no images yet.</p>
+}
+<div class="row row-cols-1 row-cols-md-2 g-3">
+    @foreach (var image in Model.Images)
+    {
+        <div class="col">
+            <a href="@image.ImageUrl" target="_blank"><img src="@image.ImageUrl" class="img-fluid rounded border" alt="@Model.Title" /></a>
+        </div>
+    }
+</div>
